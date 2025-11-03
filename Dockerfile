@@ -24,10 +24,9 @@ COPY app/ ./app/
 # Install Python dependencies using uv sync
 RUN uv sync --frozen || uv sync
 
-# Copy trained model weights (if available)
-# Note: Model file not included in repo. Train locally first with: python train_gan.py
-# Uncomment the line below if you have trained the model:
-# COPY generator_mnist.pth ./
+# Copy trained model weights
+# Pre-trained model included for easy evaluation
+COPY generator_mnist.pth ./
 
 # Expose port
 EXPOSE 8000
@@ -38,4 +37,3 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 # Run the application using uv
 CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-
