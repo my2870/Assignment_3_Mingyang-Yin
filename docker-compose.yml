@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  gan-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gan-mnist-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Mount model weights (if training locally)
+      - ./generator_mnist.pth:/app/generator_mnist.pth:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+

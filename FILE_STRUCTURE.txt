@@ -1,0 +1,35 @@
+assignment_3/
+│
+├── app/                                 # Application Package
+│   ├── __init__.py                     # Package initialization
+│   ├── gan_model.py                    # GAN architecture (Generator & Discriminator)
+│   └── main.py                         # FastAPI application with endpoints
+│
+├── train_gan.py                        # Training script for MNIST dataset
+├── test_api.py                         # API testing script
+├── start_api.sh                        # Convenience startup script
+│
+├── pyproject.toml                      # Project metadata & dependencies (uv)
+├── requirements.txt                    # Alternative pip requirements
+├── uv.lock                             # Locked dependencies (auto-generated)
+│
+├── Dockerfile                          # Docker image configuration
+├── docker-compose.yml                  # Docker Compose orchestration
+├── .dockerignore                       # Docker ignore rules
+├── .gitignore                          # Git ignore rules
+│
+├── README.md                           # Complete project documentation
+├── QUICK_START.md                      # Quick start guide
+├── ARCHITECTURE.md                     # Detailed architecture documentation
+├── PROJECT_SUMMARY.md                  # Project summary and checklist
+└── FILE_STRUCTURE.txt                  # This file - project structure overview
+
+Generated During Training:
+├── data/                               # MNIST dataset (auto-downloaded)
+├── generated_samples/                  # Sample images per epoch
+├── generator_mnist.pth                 # Trained generator weights
+├── discriminator_mnist.pth             # Trained discriminator weights
+└── training_losses.png                 # Training loss plot
+
+Generated During Testing:
+└── test_*.png                          # Test output images
